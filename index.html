@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="無料のYouTube副業適性診断。VTuber、ゲーム実況、切り抜き動画など14種類の中から、あなたに最適なYouTube副業スタイルを10個の質問で診断します。収益目安や必要スキルも分かる！">
+    <meta name="keywords" content="YouTube副業,YouTube診断,副業診断,VTuber適性,ゲーム実況,切り抜き動画,YouTube収益化,YouTuber診断,副業適性診断,YouTube始め方">
+    <meta name="author" content="YouTube副業診断">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Japanese">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="YouTube副業適性診断 | 無料であなたに最適なスタイルを診断">
+    <meta property="og:description" content="10個の質問であなたに最適なYouTube副業スタイルを無料診断。VTuber、実況、切り抜きなど14種類から適性を判定！">
+    <meta property="og:locale" content="ja_JP">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="YouTube副業適性診断">
+    <meta name="twitter:description" content="あなたに最適なYouTube副業スタイルを無料診断！">
+    
+    <title>YouTube副業適性診断 | 無料診断であなたに最適なYouTuberスタイルが分かる</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景アニメーション */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 40px;
+            animation: float-up 15s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-icon:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { left: 30%; animation-delay: 3s; }
+        .floating-icon:nth-child(3) { left: 50%; animation-delay: 6s; }
+        .floating-icon:nth-child(4) { left: 70%; animation-delay: 9s; }
+        .floating-icon:nth-child(5) { left: 90%; animation-delay: 12s; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .youtube-logo {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            color: #333;
+            padding: 15px 20px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            opacity: 0.1;
+            transition: left 0.3s ease;
+        }
+
+        .option:hover::before {
+            left: 0;
+        }
+
+        .option:hover {
+            transform: translateX(5px);
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .result {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .result-title {
+            background: linear-gradient(135deg, #FF0000, #FF4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .result-subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #333;
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin: 20px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .skills-container {
+            margin: 30px 0;
+        }
+
+        .skills-title {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .skill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .tips-title {
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .tips-list {
+            color: #856404;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .question-number {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .income-estimate {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .income-title {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .income-range {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .result-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="floating-icon">📹</div>
+        <div class="floating-icon">🎬</div>
+        <div class="floating-icon">🎮</div>
+        <div class="floating-icon">🎤</div>
+        <div class="floating-icon">💰</div>
+    </div>
+    
+    <div class="container">
+        <div class="youtube-logo">
+            <svg viewBox="0 0 90 20" preserveAspectRatio="xMidYMid meet">
+                <g transform="translate(31, 0)">
+                    <path fill="#FF0000" d="M27.9727 3.12324C27.6435 1.89323 26.6768 0.926623 25.4468 0.597366C23.2197 0 14.285 0 14.285 0C14.285 0 5.35042 0 3.12323 0.597366C1.89323 0.926623 0.926623 1.89323 0.597366 3.12324C0 5.35042 0 10 0 10C0 10 0 14.6496 0.597366 16.8768C0.926623 18.1068 1.89323 19.0734 3.12323 19.4026C5.35042 20 14.285 20 14.285 20C14.285 20 23.2197 20 25.4468 19.4026C26.6768 19.0734 27.6435 18.1068 27.9727 16.8768C28.5701 14.6496 28.5701 10 28.5701 10C28.5701 10 28.5677 5.35042 27.9727 3.12324Z"/>
+                    <path fill="#FFFFFF" d="M11.4253 14.2854L18.8477 10.0004L11.4253 5.71533V14.2854Z"/>
+                </g>
+            </svg>
+        </div>
+        <h1>YouTube副業 適性診断</h1>
+        <p class="subtitle">あなたに最適なYouTube副業スタイルを見つけよう！</p>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "人前で話すことについてどう思いますか？",
+                options: [
+                    { text: "得意で楽しい！積極的に話したい", points: { vtuber: 3, gaming: 2, explanation: 2 } },
+                    { text: "キャラクターや仮面をかぶれば話せる", points: { vtuber: 3, voiceover: 2 } },
+                    { text: "声だけなら大丈夫", points: { voiceover: 3, explanation: 2, podcast: 3 } },
+                    { text: "できれば顔も声も出したくない", points: { compilation: 3, clips: 3, noface: 3 } }
+                ]
+            },
+            {
+                question: "動画編集のスキルはどの程度ありますか？",
+                options: [
+                    { text: "プロ級！エフェクトもお手の物", points: { clips: 3, compilation: 3, explanation: 2 } },
+                    { text: "基本的なカット編集はできる", points: { clips: 2, vtuber: 1, gaming: 2 } },
+                    { text: "簡単な編集なら勉強しながらできそう", points: { compilation: 2, shorts: 3, gaming: 1 } },
+                    { text: "編集は苦手...できれば避けたい", points: { vtuber: 2, podcast: 3, streaming: 3 } }
+                ]
+            },
+            {
+                question: "どんなコンテンツが好きですか？",
+                options: [
+                    { text: "ゲーム実況や配信", points: { gaming: 3, vtuber: 2, streaming: 3 } },
+                    { text: "教育系・解説系の動画", points: { explanation: 3, voiceover: 2, tutorial: 3 } },
+                    { text: "エンタメ・バラエティ系", points: { compilation: 3, clips: 2, shorts: 3 } },
+                    { text: "癒し系・作業用BGM", points: { asmr: 3, meditation: 3, noface: 2 } }
+                ]
+            },
+            {
+                question: "作業時間はどれくらい確保できますか？",
+                options: [
+                    { text: "毎日2-3時間は確保できる", points: { vtuber: 3, gaming: 3, streaming: 2 } },
+                    { text: "週末にまとめて作業したい", points: { explanation: 3, clips: 2, compilation: 2 } },
+                    { text: "隙間時間でコツコツ作業", points: { shorts: 3, clips: 3, compilation: 2 } },
+                    { text: "不定期だが集中して作業できる", points: { tutorial: 2, explanation: 2, podcast: 2 } }
+                ]
+            },
+            {
+                question: "初期投資についてどう考えますか？",
+                options: [
+                    { text: "必要なら10万円以上投資できる", points: { vtuber: 3, gaming: 2, streaming: 2 } },
+                    { text: "5万円程度なら投資可能", points: { gaming: 2, explanation: 2, podcast: 2 } },
+                    { text: "1-2万円程度で始めたい", points: { voiceover: 2, clips: 2, compilation: 3 } },
+                    { text: "できるだけ無料で始めたい", points: { compilation: 3, clips: 3, shorts: 3 } }
+                ]
+            },
+            {
+                question: "どんなスキルを活かしたいですか？",
+                options: [
+                    { text: "トーク力・エンターテイメント性", points: { vtuber: 3, gaming: 3, streaming: 3 } },
+                    { text: "専門知識・解説力", points: { explanation: 3, tutorial: 3, voiceover: 2 } },
+                    { text: "センス・編集技術", points: { clips: 3, compilation: 3, shorts: 2 } },
+                    { text: "分析力・トレンド把握", points: { compilation: 2, shorts: 3, clips: 2 } }
+                ]
+            },
+            {
+                question: "視聴者とのコミュニケーションは？",
+                options: [
+                    { text: "リアルタイムで積極的に交流したい", points: { vtuber: 3, streaming: 3, gaming: 3 } },
+                    { text: "コメントでやり取りする程度がいい", points: { explanation: 2, gaming: 2, shorts: 2 } },
+                    { text: "最小限のコミュニケーションがいい", points: { compilation: 3, clips: 3, noface: 3 } },
+                    { text: "一方的な発信でも構わない", points: { meditation: 3, asmr: 2, tutorial: 2 } }
+                ]
+            },
+            {
+                question: "収益化の優先順位は？",
+                options: [
+                    { text: "すぐに収益化を目指したい", points: { clips: 3, shorts: 3, compilation: 2 } },
+                    { text: "3-6ヶ月で収益化したい", points: { gaming: 2, vtuber: 2, explanation: 2 } },
+                    { text: "1年かけてじっくり育てたい", points: { vtuber: 3, podcast: 3, tutorial: 2 } },
+                    { text: "楽しみながら気長に続けたい", points: { asmr: 2, meditation: 2, streaming: 2 } }
+                ]
+            },
+            {
+                question: "競合が多いジャンルについてどう思う？",
+                options: [
+                    { text: "差別化できる自信がある", points: { vtuber: 3, gaming: 2, streaming: 2 } },
+                    { text: "ニッチな分野を狙いたい", points: { explanation: 3, tutorial: 3, podcast: 2 } },
+                    { text: "トレンドに乗って稼ぎたい", points: { shorts: 3, compilation: 3, clips: 2 } },
+                    { text: "競合は気にせずマイペースで", points: { asmr: 3, meditation: 3, noface: 2 } }
+                ]
+            },
+            {
+                question: "継続するモチベーションの源は？",
+                options: [
+                    { text: "視聴者からの反応や成長", points: { vtuber: 3, streaming: 3, gaming: 2 } },
+                    { text: "知識やスキルの向上", points: { explanation: 3, tutorial: 3, clips: 2 } },
+                    { text: "収益や数字の成長", points: { shorts: 3, compilation: 3, clips: 3 } },
+                    { text: "自己表現や創作活動", points: { asmr: 2, podcast: 2, vtuber: 2 } }
+                ]
+            }
+        ];
+
+        const youtubeStyles = {
+            vtuber: {
+                name: "VTuber",
+                icon: "🦊",
+                subtitle: "バーチャルYouTuber",
+                description: "あなたはVTuberに向いています！キャラクターを通じて自己表現ができ、顔出しなしでもエンターテインメント性の高い配信が可能です。ゲーム実況、雑談配信、歌配信など多様なコンテンツで活動できます。",
+                skills: ["配信スキル", "トーク力", "キャラクター演技", "ファンコミュニティ構築"],
+                income: "月収0〜100万円以上",
+                tips: [
+                    "Live2Dモデルの初期投資（5-30万円）が必要",
+                    "配信ソフト（OBS）の使い方を習得しましょう",
+                    "定期的な配信スケジュールを守ることが重要",
+                    "他のVTuberとのコラボで認知度UP"
+                ]
+            },
+            gaming: {
+                name: "ゲーム実況",
+                icon: "🎮",
+                subtitle: "Gaming YouTuber",
+                description: "ゲーム実況者として活躍できます！好きなゲームをプレイしながら、視聴者を楽しませることができます。実況スタイル、攻略、縛りプレイなど、独自の切り口で差別化を図りましょう。",
+                skills: ["ゲームスキル", "実況トーク", "編集技術", "企画力"],
+                income: "月収0〜50万円",
+                tips: [
+                    "人気ゲームと好きなゲームのバランスを取る",
+                    "サムネイルとタイトルにこだわる",
+                    "ゲーム実況の著作権ガイドラインを確認",
+                    "定期的な投稿で視聴者を獲得"
+                ]
+            },
+            clips: {
+                name: "切り抜き師",
+                icon: "✂️",
+                subtitle: "Clips Creator",
+                description: "切り抜き動画クリエイターとして活動できます！人気配信者の面白い瞬間を切り抜いて、短い動画にまとめることで収益化が可能です。編集センスとトレンド把握力が武器になります。",
+                skills: ["動画編集", "トレンド分析", "サムネイル作成", "タイミング感覚"],
+                income: "月収1〜30万円",
+                tips: [
+                    "配信者の許可を必ず取得する",
+                    "投稿スピードが収益に直結",
+                    "複数の配信者の切り抜きでリスク分散",
+                    "ショート動画も並行して投稿"
+                ]
+            },
+            compilation: {
+                name: "反応集・まとめ動画",
+                icon: "📺",
+                subtitle: "Compilation Creator",
+                description: "反応集やまとめ動画の制作者として活躍できます！話題の出来事やバズった動画への反応をまとめることで、視聴者に価値を提供できます。情報収集力と編集スピードが鍵です。",
+                skills: ["情報収集", "編集スピード", "トレンド把握", "構成力"],
+                income: "月収5〜40万円",
+                tips: [
+                    "著作権に十分注意する",
+                    "独自の視点や解説を加える",
+                    "投稿頻度を高く保つ",
+                    "海外の反応系は需要が高い"
+                ]
+            },
+            explanation: {
+                name: "解説動画",
+                icon: "🎓",
+                subtitle: "Educational Content",
+                description: "解説系YouTuberとして知識を共有できます！専門知識や趣味の分野について、分かりやすく解説することで多くの視聴者に価値を提供できます。信頼性と分かりやすさが成功の鍵です。",
+                skills: ["専門知識", "説明力", "リサーチ力", "動画構成"],
+                income: "月収3〜60万円",
+                tips: [
+                    "ニッチな専門分野から始める",
+                    "図解やアニメーションで理解しやすく",
+                    "SEOを意識したタイトル設定",
+                    "シリーズ化して継続視聴を促す"
+                ]
+            },
+            shorts: {
+                name: "ショート動画",
+                icon: "📱",
+                subtitle: "Shorts Creator",
+                description: "ショート動画クリエイターとして素早く成長できます！60秒以内の短い動画で、瞬時に視聴者の心を掴むコンテンツを作成。トレンドに乗りやすく、バズる可能性が高いジャンルです。",
+                skills: ["瞬発力", "トレンドキャッチ", "簡潔な編集", "フック作り"],
+                income: "月収1〜20万円",
+                tips: [
+                    "最初の3秒で視聴者を掴む",
+                    "縦型動画に最適化",
+                    "毎日投稿でアルゴリズムに乗る",
+                    "TikTokとの併用で相乗効果"
+                ]
+            },
+            voiceover: {
+                name: "ナレーション動画",
+                icon: "🎙️",
+                subtitle: "Voice Over Content",
+                description: "ナレーション主体の動画制作者として活動できます！顔出し不要で、声の魅力と台本力で勝負。ドキュメンタリー風や物語系など、様々なスタイルで展開可能です。",
+                skills: ["ナレーション", "台本作成", "音声編集", "ストーリーテリング"],
+                income: "月収2〜30万円",
+                tips: [
+                    "良質なマイクへの投資は必須",
+                    "著作権フリーの素材を活用",
+                    "声の特徴を活かしたジャンル選び",
+                    "台本の質が成功を左右する"
+                ]
+            },
+            tutorial: {
+                name: "チュートリアル動画",
+                icon: "💡",
+                subtitle: "How-to Content",
+                description: "ハウツー・チュートリアル動画の専門家として活躍できます！実用的なスキルや知識を段階的に教えることで、視聴者の問題解決に貢献。検索流入が期待でき、長期的な収益が見込めます。",
+                skills: ["専門技術", "教育スキル", "画面録画", "段階的説明"],
+                income: "月収3〜50万円",
+                tips: [
+                    "初心者向けから始める",
+                    "画面録画ソフトを使いこなす",
+                    "検索されやすいタイトル設定",
+                    "コメントの質問に丁寧に対応"
+                ]
+            },
+            podcast: {
+                name: "ポッドキャスト型",
+                icon: "🎧",
+                subtitle: "Podcast Style",
+                description: "ポッドキャストスタイルのYouTuberとして活動できます！音声メインのコンテンツで、ラジオ感覚で聴ける動画を提供。編集の手間が少なく、継続しやすいスタイルです。",
+                skills: ["トーク力", "企画構成", "音声編集", "ゲスト交渉"],
+                income: "月収1〜25万円",
+                tips: [
+                    "音声配信アプリとの連携",
+                    "定期的な配信スケジュール",
+                    "ゲストを呼んで話題性UP",
+                    "作業用BGMとしての需要を狙う"
+                ]
+            },
+            streaming: {
+                name: "ライブ配信",
+                icon: "🔴",
+                subtitle: "Live Streamer",
+                description: "ライブ配信者として活躍できます！リアルタイムで視聴者と交流しながら、生の魅力を届けることができます。スーパーチャットなど、直接的な収益化も可能です。",
+                skills: ["即興力", "コミュニケーション", "配信技術", "ファン対応"],
+                income: "月収0〜100万円以上",
+                tips: [
+                    "配信時間帯の固定化",
+                    "スパチャ読みで収益UP",
+                    "メンバーシップの活用",
+                    "アーカイブも収益源に"
+                ]
+            },
+            asmr: {
+                name: "ASMR動画",
+                icon: "🎵",
+                subtitle: "ASMR Creator",
+                description: "ASMR動画クリエイターとして癒しを提供できます！音にこだわった動画で、リラックスや睡眠導入を求める視聴者に価値を提供。機材への投資が成功の鍵となります。",
+                skills: ["音響センス", "機材知識", "編集技術", "創造性"],
+                income: "月収1〜40万円",
+                tips: [
+                    "高品質なマイクは必須投資",
+                    "様々なトリガー音を研究",
+                    "定期的な投稿で固定ファン獲得",
+                    "海外市場も視野に入れる"
+                ]
+            },
+            meditation: {
+                name: "瞑想・癒し系",
+                icon: "🧘",
+                subtitle: "Meditation Content",
+                description: "瞑想や癒し系コンテンツのクリエイターとして活動できます！ストレス社会で需要が高く、作業用BGMや睡眠用として長時間再生されやすい特徴があります。",
+                skills: ["音楽制作", "映像センス", "癒しの演出", "継続力"],
+                income: "月収2〜30万円",
+                tips: [
+                    "長尺動画で広告収益UP",
+                    "プレイリストの活用",
+                    "季節や時間帯別の動画制作",
+                    "著作権フリー音源の活用"
+                ]
+            },
+            noface: {
+                name: "顔出しなし動画",
+                icon: "👤",
+                subtitle: "No Face Content",
+                description: "完全顔出しなしのコンテンツクリエイターとして活動できます！プライバシーを保ちながら、アイデアと編集力で勝負。様々なジャンルで展開可能な万能スタイルです。",
+                skills: ["企画力", "編集技術", "素材選定", "ブランディング"],
+                income: "月収1〜50万円",
+                tips: [
+                    "声も変声ソフトで加工可能",
+                    "アニメーションやスライドを活用",
+                    "一貫したブランディング",
+                    "複数チャンネル運営も視野に"
+                ]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = {};
+
+        function initializeScores() {
+            for (let style in youtubeStyles) {
+                scores[style] = 0;
+            }
+        }
+
+        function showQuestion() {
+            const content = document.getElementById('content');
+            const q = questions[currentQuestion];
+            const progress = ((currentQuestion) / questions.length) * 100;
+            
+            content.innerHTML = `
+                <div class="progress-bar">
+                    <div class="progress" style="width: ${progress}%"></div>
+                </div>
+                <div class="question-number">質問 ${currentQuestion + 1} / ${questions.length}</div>
+                <div class="question-container">
+                    <div class="question">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((option, index) => 
+                            `<button class="option" onclick="selectOption(${index})">${option.text}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            const points = questions[currentQuestion].options[index].points;
+            for (let style in points) {
+                if (scores[style] !== undefined) {
+                    scores[style] += points[style];
+                }
+            }
+            
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            // スコア計算
+            let maxScore = 0;
+            let resultStyle = 'vtuber';
+            let sortedStyles = [];
+            
+            for (let style in scores) {
+                sortedStyles.push({ style: style, score: scores[style] });
+                if (scores[style] > maxScore) {
+                    maxScore = scores[style];
+                    resultStyle = style;
+                }
+            }
+            
+            // 上位3つを取得
+            sortedStyles.sort((a, b) => b.score - a.score);
+            const topStyles = sortedStyles.slice(0, 3);
+            
+            const result = youtubeStyles[resultStyle];
+            const content = document.getElementById('content');
+            
+            content.innerHTML = `
+                <div class="result">
+                    <div class="result-icon">${result.icon}</div>
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-subtitle">${result.subtitle}</div>
+                    
+                    <div class="description">${result.description}</div>
+                    
+                    <div class="skills-container">
+                        <div class="skills-title">📊 必要なスキル</div>
+                        <div class="skills">
+                            ${result.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="income-estimate">
+                        <div class="income-title">💰 収益目安</div>
+                        <div class="income-range">${result.income}</div>
+                    </div>
+                    
+                    <div class="tips">
+                        <div class="tips-title">💡 成功のポイント</div>
+                        <ul class="tips-list">
+                            ${result.tips.map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: #f0f0f0; border-radius: 15px;">
+                        <div style="color: #666; font-weight: bold; margin-bottom: 15px;">🎯 あなたの適性ランキング</div>
+                        ${topStyles.map((item, index) => `
+                            <div style="margin: 10px 0; display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.5em;">${index + 1 === 1 ? '🥇' : index + 1 === 2 ? '🥈' : '🥉'}</span>
+                                <span style="font-weight: ${index === 0 ? 'bold' : 'normal'};">
+                                    ${youtubeStyles[item.style].name} 
+                                    <span style="color: #667eea;">(適性度: ${Math.round(item.score / maxScore * 100)}%)</span>
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <button class="restart-btn" onclick="restart()">もう一度診断する</button>
+                </div>
+            `;
+        }
+
+        function restart() {
+            currentQuestion = 0;
+            initializeScores();
+            showQuestion();
+        }
+
+        // 初期化
+        initializeScores();
+        showQuestion();
+    </script>
+</body>
+</html>
